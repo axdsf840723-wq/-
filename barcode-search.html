@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>엘비프린텍 바코드 · QR 생성기</title>
+<meta name="description" content="상품 바코드와 QR 코드를 브라우저에서 바로 만들어 인쇄하는 무료 도구입니다. 엘비프린텍 제공.">
+<link rel="canonical" href="https://axdsf840723-wq.github.io/-/barcode-search.html">
+
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
@@ -197,5 +200,13 @@ $('printBtn').onclick=()=>{render();window.print()};
 $('csvFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('values').value=(await f.text()).replace(/^\uFEFF/,'').split(/\r?\n/).map(line=>line.split(',')[0].replace(/^"|"$/g,'').trim()).filter(Boolean).join('\n');index=0;render();e.target.value=''};
 makeTypeList();updateOptions();render();
 </script>
+<!-- lbprint-footer -->
+<div style="max-width:980px;margin:0 auto 28px;padding:13px 16px;border:1px solid #dce4ef;border-radius:12px;background:#f7f9fc;font:13px/1.75 'Malgun Gothic',Arial,sans-serif;color:#536176;text-align:center">
+  <b style="color:#142b4a">엘비프린텍</b> · 라벨프린터 판매 · 수리(보증 1년) · 정품 잉크·유지보수박스 · 라벨 발행 프로그램<br>
+  <a href="index.html" style="color:#2463eb;text-decoration:none">회사 소개 · 상품 가격</a> ·
+  <a href="https://m.smartstore.naver.com/axdsf" style="color:#2463eb;text-decoration:none">스마트스토어</a> ·
+  <a href="tel:01054523031" style="color:#2463eb;text-decoration:none">010-5452-3031</a> ·
+  <a href="https://open.kakao.com/o/s4fx6rJf" style="color:#2463eb;text-decoration:none">카카오톡 오픈채팅</a>
+</div>
 </body>
 </html>

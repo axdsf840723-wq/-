@@ -1,0 +1,55 @@
+# 엘비프린텍 공식 안내 (GitHub Pages)
+# 이 사이트의 회사 소개·상품 정보는 검색엔진과 AI 검색이 읽을 수 있도록 전체 공개합니다.
+
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: DaumRAGBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://axdsf840723-wq.github.io/-/sitemap.xml
