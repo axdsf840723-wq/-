@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>빅슬론 라벨프린터 네트워크 연결｜Self-Test IP 확인부터 포트 추가까지 | 엘비프린텍 기술 블로그</title>
+<meta name="description" content="빅슬론 SLP-TX400·XD5-40d 유선 랜 연결 방법. Self-Test로 IP 확인, DHCP 대신 고정 IP 설정, 윈도우 TCP/IP 포트(RAW 9100) 추가까지 순서대로 정리했습니다. 연결이 안 될 때 증상별 점검표 포함.">
+<meta name="keywords" content="엘비프린텍, 빅슬론, 라벨프린터네트워크, 유선랜, 고정IP, TCPIP포트, 프린터IP, SelfTest, SLPTX400, XD540D, 프린터설정">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://axdsf840723-wq.github.io/-/blog/bixolon-network-setup.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="빅슬론 라벨프린터 네트워크 연결｜Self-Test IP 확인부터 포트 추가까지">
+<meta property="og:description" content="빅슬론 SLP-TX400·XD5-40d 유선 랜 연결 방법. Self-Test로 IP 확인, DHCP 대신 고정 IP 설정, 윈도우 TCP/IP 포트(RAW 9100) 추가까지 순서대로 정리했습니다. 연결이 안 될 때 증상별 점검표 포함.">
+<meta property="og:url" content="https://axdsf840723-wq.github.io/-/blog/bixolon-network-setup.html">
+<meta property="og:image" content="https://axdsf840723-wq.github.io/-/blog/images/bixolon-network-setup.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="엘비프린텍 기술 블로그">
+<meta property="article:published_time" content="2026-12-14">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../">엘비프린텍 <small>LB PRINTEK · TECH BLOG</small></a>
+  <nav class="nav">
+    <a href="../">홈</a><a class="on" href="./">기술 블로그</a><a href="../#products">상품·가격</a><a href="../#repair">수리·AS</a><a href="../#faq">FAQ</a>
+  </nav>
+</div></header>
+<main class="wrap post">
+  <nav class="breadcrumb" aria-label="위치"><a href="../">홈</a><span>›</span><a href="./">기술 블로그</a><span>›</span>빅슬론 라벨프린터 네트워크 연결</nav>
+  <div class="post-head">
+    <p class="meta"><span class="chip">네트워크·설정</span><span>2026년 12월 14일</span><span>·</span><span>읽는 시간 약 7분</span><span>·</span><span>엘비프린텍 기술지원팀</span></p>
+    <h1>빅슬론 라벨프린터 네트워크 연결｜Self-Test IP 확인부터 포트 추가까지</h1>
+    <p class="lead">빅슬론 SLP-TX400, XD5-40d 같은 데스크톱 라벨프린터에는 랜 포트가 달린 모델이 있습니다. 랜선만 꽂으면 여러 PC가 동시에 쓸 수 있어서 창고·매장에서 아주 편합니다. 문제는 처음 세팅할 때입니다. IP를 어떻게 확인하고, 어디에 넣고, 포트는 무엇으로 잡아야 하는지에서 다들 막힙니다. 오늘은 유선 네트워크 연결을 Self-Test부터 포트 추가까지 순서대로 정리해 봤습니다.</p>
+  </div>
+
+  <figure class="poster">
+    <img src="images/bixolon-network-setup.png" alt="빅슬론 라벨프린터 유선 네트워크 설정 3단계를 정리한 엘비프린텍 안내 포스터" width="1440" height="972">
+    <figcaption>Self-Test → 고정 IP → TCP/IP 포트(RAW 9100) — 엘비프린텍 기술지원팀</figcaption>
+  </figure>
+
+<nav class="toc">
+    <b>이 글에서 다루는 것</b>
+    <ol>
+      <li><a href="#s1">1. 준비물과 사전 확인</a></li>
+      <li><a href="#s2">2. 1단계 — Self-Test로 현재 IP 확인</a></li>
+      <li><a href="#s3">3. 2단계 — 고정 IP 설정</a></li>
+      <li><a href="#s4">4. 3단계 — 윈도우에 TCP/IP 포트 추가</a></li>
+      <li><a href="#s5">5. 연결이 안 될 때 확인 순서</a></li>
+      <li><a href="#s6">6. 여러 대를 쓸 때</a></li>
+      <li><a href="#s7">7. 유선과 무선, 무엇이 다를까</a></li>
+      <li><a href="#s8">8. 정리</a></li>
+    </ol>
+  </nav>
+
+  <section id="s1">
+    <h2>1. 준비물과 사전 확인</h2>
+<ul class="check">
+  <li>프린터 모델에 LAN 포트가 있는지 (없으면 프린트서버가 필요합니다)</li>
+  <li>랜선(Cat5e 이상), 공유기 또는 스위치 허브의 빈 포트</li>
+  <li>프린터 IP를 정할 규칙 (예: 192.168.0.200~210 대역)</li>
+  <li>관리자 권한이 있는 PC (포트 추가·드라이버 설치에 필요합니다)</li>
+  <li>프린터 드라이버 설치 파일</li>
+</ul>
+<p>랜 포트가 없다고 포기할 필요는 없습니다. USB만 있는 기종은 프린터공유기(프린트서버)로 같은 효과를 낼 수 있습니다.</p>
+  </section>
+  <section id="s2">
+    <h2>2. 1단계 — Self-Test로 현재 IP 확인</h2>
+<p>프린터 설정을 모를 때 가장 빠른 방법입니다.</p>
+<ol class="steps">
+  <li>프린터 전원을 끕니다</li>
+  <li>용지(FEED) 버튼을 누른 채로 전원을 켭니다</li>
+  <li>버튼을 떼면 설정값이 인쇄됩니다</li>
+</ol>
+<p>출력물에는 모델명, 펌웨어, 통신 설정, IP 주소, MAC 주소가 나옵니다. IP가 0.0.0.0이거나 169.254.x.x로 나오면 아직 공유기에서 주소를 받지 못한 상태입니다. 랜선과 공유기 포트 LED부터 확인하세요.</p>
+<p>기종에 따라 버튼 조합이 다르니 매뉴얼의 Self-Test 항목을 함께 보시면 좋습니다.</p>
+  </section>
+  <section id="s3">
+    <h2>3. 2단계 — 고정 IP 설정</h2>
+<p>프린터 IP는 고정으로 두는 게 좋습니다. DHCP로 두면 공유기가 재부팅될 때 주소가 바뀌어, PC에 잡아 둔 포트가 갑자기 안 됩니다.</p>
+<ul class="check">
+  <li>빅솔론 설정 도구(Net Configuration Tool 등)에서 프린터를 검색해 IP·서브넷·게이트웨이 입력</li>
+  <li>또는 브라우저에서 현재 IP로 접속해 웹 설정 페이지에서 변경</li>
+  <li>PC와 같은 대역으로 (PC가 192.168.0.10이면 프린터는 192.168.0.200처럼)</li>
+  <li>공유기의 DHCP 범위 밖 번호를 골라 충돌 방지</li>
+  <li>설정 후 Self-Test를 다시 출력해 값이 저장됐는지 확인</li>
+</ul>
+<p>여러 대를 쓸 때는 번호를 규칙대로 잡아 두면 나중에 관리가 훨씬 편합니다.</p>
+  </section>
+  <section id="s4">
+    <h2>4. 3단계 — 윈도우에 TCP/IP 포트 추가</h2>
+<ol class="steps">
+  <li>설정 &gt; Bluetooth 및 장치 &gt; 프린터 및 스캐너 &gt; 장치 추가</li>
+  <li>‘원하는 프린터가 목록에 없습니다’ 선택</li>
+  <li>‘수동으로 추가’ → ‘TCP/IP 포트로 프린터 추가’</li>
+  <li>호스트 이름에 프린터 IP 입력 (예: 192.168.0.200)</li>
+  <li>장치 유형 ‘표준’ → ‘사용자 지정’에서 프로토콜 RAW, 포트 9100</li>
+  <li>드라이버 선택 후 설치, 시험 출력 1장</li>
+</ol>
+<p>포트 번호는 대부분 9100을 쓰지만, LPR(515)을 쓰는 환경도 있습니다. RAW 9100이 안 되면 LPR로 시도해 보세요.</p>
+  </section>
+  <section id="s5">
+    <h2>5. 연결이 안 될 때 확인 순서</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>증상</th><th>확인</th><th>조치</th></tr></thead>
+  <tbody>
+    <tr><td>프린터 검색 안 됨</td><td>랜선 LED</td><td>케이블·포트 교체</td></tr>
+    <tr><td>IP가 169.254로 시작</td><td>DHCP 실패</td><td>고정 IP 직접 입력</td></tr>
+    <tr><td>ping이 안 됨</td><td>대역 불일치</td><td>PC·프린터 IP 비교</td></tr>
+    <tr><td>ping은 되는데 출력 안 됨</td><td>포트·드라이버</td><td>9100 포트 재확인</td></tr>
+    <tr><td>가끔 끊김</td><td>IP 충돌</td><td>고정 IP 재설정</td></tr>
+    <tr><td>특정 PC만 안 됨</td><td>방화벽·권한</td><td>예외 추가·관리자 설치</td></tr>
+  </tbody>
+</table></div>
+  </section>
+  <section id="s6">
+    <h2>6. 여러 대를 쓸 때</h2>
+<ul class="check">
+  <li>프린터마다 이름과 IP를 규칙대로 (출고-201, 입고-202)</li>
+  <li>PC마다 같은 드라이버 버전 사용</li>
+  <li>라벨 크기·농도·속도 설정을 통일</li>
+  <li>스위치 허브는 100M라도 충분하지만, 케이블은 Cat5e 이상</li>
+  <li>랜선 길이는 100m를 넘기지 않기</li>
+</ul>
+<p>드라이버 버전이 다르면 같은 라벨도 1~2mm씩 밀립니다. 여러 PC를 쓰는 창고에서는 이 차이가 클레임으로 이어집니다.</p>
+  </section>
+  <section id="s7">
+    <h2>7. 유선과 무선, 무엇이 다를까</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>구분</th><th>유선 LAN</th><th>무선(WiFi)</th></tr></thead>
+  <tbody>
+    <tr><td>안정성</td><td>가장 좋음</td><td>환경 영향</td></tr>
+    <tr><td>속도</td><td>충분</td><td>대량 출력 시 밀림</td></tr>
+    <tr><td>설치</td><td>케이블 필요</td><td>전원만 필요</td></tr>
+    <tr><td>보안</td><td>내부망 격리 쉬움</td><td>설정 필요</td></tr>
+    <tr><td>추천</td><td>창고·매장 고정</td><td>이동·임시</td></tr>
+  </tbody>
+</table></div>
+  </section>
+  <section id="s8">
+    <h2>8. 정리</h2>
+<p>유선 네트워크 세팅은 세 단계입니다. Self-Test로 IP 확인, 고정 IP 설정, 윈도우에 TCP/IP 포트(RAW 9100) 추가. 이 세 가지만 지키면 창고 PC 다섯 대가 같은 프린터로 동시에 출력합니다. 처음 한 번만 제대로 잡아 두면, 이후에는 프린터를 껐다 켜도 PC를 바꿔도 설정이 흔들리지 않습니다. 모델명과 공유기 환경(대역·허브 구성)을 알려 주시면 세팅 값을 잡아 드릴 수 있습니다.</p>
+<div class="callout"><p><b>세팅 후 확인:</b> PC에서 <code>ping 192.168.0.200</code>이 통과하고, 프린터 웹 페이지가 열리면 네트워크는 정상입니다. 여기까지 되는데 출력만 안 되면 프린터가 아니라 드라이버 포트 설정을 보세요.</p></div>
+  </section>
+
+  <ul class="tags"><li>#빅슬론</li><li>#라벨프린터네트워크</li><li>#유선랜</li><li>#고정IP</li><li>#TCPIP포트</li><li>#프린터IP</li><li>#SelfTest</li><li>#SLPTX400</li><li>#XD540D</li><li>#프린터설정</li></ul>
+
+<section class="cta-card">
+  <h2>이 증상, 직접 고치기 어렵다면</h2>
+  <p>프린터 모델명과 증상(사진)을 보내 주시면 수리 가능 여부와 비용을 먼저 안내드립니다. 부품 교체·설정 보정 후 <b>수리 보증 1년</b>을 붙여 드립니다.</p>
+  <div class="btns">
+    <a class="btn primary" href="tel:01054523031">전화 상담 010-5452-3031</a>
+    <a class="btn ghost" href="https://open.kakao.com/o/s4fx6rJf">카카오톡 오픈채팅</a>
+    <a class="btn ghost" href="https://m.smartstore.naver.com/axdsf">스마트스토어 — 라벨지·리본</a>
+    <a class="btn ghost" href="https://kmong.com/gig/831894">크몽 — 라벨 발행 프로그램</a>
+  </div>
+  <span class="tel">수리 상품: 스마트스토어 ‘바코드 프린터·칼라 바코드 프린터 수리’ 50,000원부터 · 서울 중랑구 · 방문·택배 진행은 상담에서 안내</span>
+</section>
+
+  <section class="related">
+    <h2>함께 보면 좋은 글</h2>
+    <div class="grid">
+    <a class="post-card" href="zebra-printhead-replacement.html">
+      <div class="thumb"><img src="images/zebra-printhead-replacement-thumb.png" alt="지브라 프린터 헤드 교체 신호 6가지와 교체 3단계를 정리한 엘비프린텍 안내 포스터" loading="lazy" width="800" height="500"></div>
+      <div class="body"><span class="chip">수리·부품</span><h2>지브라 프린터 헤드 교체 — 백선·결손이 생길 때 순서와 주의사항</h2><p>청소해도 사라지지 않는 세로 백선과 같은 자리 점 결손. 교체 신호 판별부터 8단계 교체 순서, 교체 후 캘리브레이션·농도 세팅까지.</p></div>
+    </a>
+    <a class="post-card" href="bixolon-label-cutoff.html">
+      <div class="thumb"><img src="images/bixolon-label-cutoff-thumb.png" alt="빅슬론 라벨프린터 용지 끊김 증상별 원인과 5단계 점검 순서를 정리한 엘비프린텍 안내 포스터" loading="lazy" width="800" height="500"></div>
+      <div class="body"><span class="chip">오류 해결</span><h2>빅슬론 바코드 용지가 중간에 끊길 때 — 센서·설정·케이블 5단계</h2><p>몇 장마다 멈추는지, 라벨 중간에서 끊기는지로 원인이 갈립니다. 갭·블랙마크 센서부터 스풀러·커터까지 5단계 점검 순서.</p></div>
+    </a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="inner">
+  <p><b>엘비프린텍</b> — 라벨프린터·바코드 프린터 판매, 수리(AS), 정품 잉크·라벨지·리본 소모품, 엑셀 연동 라벨 발행 프로그램</p>
+  <p>사업자등록번호 213-14-64174 · 서울특별시 중랑구 용마산로 411-3 (면목동) · 전화 <a href="tel:01054523031">010-5452-3031</a> · 카카오톡 <a href="https://open.kakao.com/o/s4fx6rJf">오픈채팅</a></p>
+  <p><a href="../">공식 안내·상품 가격</a> · <a href="./">기술 블로그</a> · <a href="../barcode-country.html">국가별 바코드 검색</a> · <a href="../barcode-search.html">바코드·QR 생성기</a> · <a href="https://m.smartstore.naver.com/axdsf">스마트스토어</a> · <a href="https://blog.naver.com/lbprint">네이버 블로그</a> · <a href="https://kmong.com/gig/831894">크몽</a></p>
+  <p class="biz">수리 보증 1년 · 간이과세자로 세금계산서 발행 불가(현금영수증·카드매출전표 등 영수증 증빙 가능) · 이 페이지의 모델·부품 표기는 제조사 매뉴얼을 기준으로 한 안내이며, 기종에 따라 다를 수 있습니다.</p>
+</div></footer>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://axdsf840723-wq.github.io/-/blog/bixolon-network-setup.html#article",
+   "headline": "빅슬론 라벨프린터 네트워크 연결｜Self-Test IP 확인부터 포트 추가까지",
+   "name": "빅슬론 라벨프린터 네트워크 연결｜Self-Test IP 확인부터 포트 추가까지",
+   "description": "빅슬론 SLP-TX400·XD5-40d 유선 랜 연결 방법. Self-Test로 IP 확인, DHCP 대신 고정 IP 설정, 윈도우 TCP/IP 포트(RAW 9100) 추가까지 순서대로 정리했습니다. 연결이 안 될 때 증상별 점검표 포함.",
+   "image": [
+    "https://axdsf840723-wq.github.io/-/blog/images/bixolon-network-setup.png"
+   ],
+   "datePublished": "2026-12-14",
+   "dateModified": "2026-12-14",
+   "inLanguage": "ko",
+   "articleSection": "네트워크·설정",
+   "keywords": "빅슬론, 라벨프린터네트워크, 유선랜, 고정IP, TCPIP포트, 프린터IP, SelfTest, SLPTX400, XD540D, 프린터설정",
+   "author": {
+    "@type": "Organization",
+    "name": "엘비프린텍",
+    "url": "https://axdsf840723-wq.github.io/-/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "엘비프린텍",
+    "url": "https://axdsf840723-wq.github.io/-/",
+    "identifier": "213-14-64174"
+   },
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://axdsf840723-wq.github.io/-/blog/bixolon-network-setup.html"
+   },
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://axdsf840723-wq.github.io/-/blog/#blog"
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "라벨프린터"
+    },
+    {
+     "@type": "Thing",
+     "name": "네트워크·설정"
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://axdsf840723-wq.github.io/-/blog/bixolon-network-setup.html#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "엘비프린텍",
+     "item": "https://axdsf840723-wq.github.io/-/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "기술 블로그",
+     "item": "https://axdsf840723-wq.github.io/-/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "빅슬론 라벨프린터 네트워크 연결｜Self-Test IP 확인부터 포트 추가까지",
+     "item": "https://axdsf840723-wq.github.io/-/blog/bixolon-network-setup.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</body>
+</html>

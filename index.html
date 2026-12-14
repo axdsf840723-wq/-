@@ -59,6 +59,14 @@
   footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);line-height:1.8}
   footer a{color:var(--sub)}
   a{color:var(--brand)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:14px 0 16px}
+  .card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column;text-decoration:none;transition:box-shadow .18s,border-color .18s}
+  .card:hover{border-color:#c6d3ee;box-shadow:0 8px 22px rgba(20,40,90,.10)}
+  .card img{width:100%;aspect-ratio:16/10;object-fit:cover;border-bottom:1px solid var(--line);background:var(--soft)}
+  .card .card-b{padding:12px 14px 15px;display:flex;flex-direction:column;gap:6px}
+  .badge{align-self:flex-start;font-size:11px;font-weight:800;color:var(--brand);background:#eef3ff;border-radius:999px;padding:2px 9px}
+  .card b{font-size:14.5px;line-height:1.45;color:var(--ink);letter-spacing:-.01em}
+  .card .meta2{font-size:12px;color:var(--sub)}
   @media(max-width:560px){
     h1{font-size:23px} .lead{font-size:16px}
     .facts div{flex-direction:column;gap:2px} .facts b{flex:none}
@@ -70,7 +78,7 @@
 <div class="top"><div class="wrap">
   <div class="logo">엘비프린텍 <small>LB PRINTEK</small></div>
   <nav>
-    <a href="#products">상품·가격</a><a href="#repair">수리</a><a href="#proof">증빙·보증</a><a href="#faq">FAQ</a><a href="#contact">문의</a>
+    <a href="blog/">기술 블로그</a><a href="#products">상품·가격</a><a href="#repair">수리</a><a href="#proof">증빙·보증</a><a href="#faq">FAQ</a><a href="#contact">문의</a>
   </nav>
 </div></div>
 
@@ -166,6 +174,24 @@
   <li><b>수리 상품</b> — 스마트스토어 ‘바코드 프린터·칼라 바코드 프린터 수리’ 50,000원부터 (모델·증상에 따라 달라짐).</li>
 </ul>
 
+<h2 id="techblog">기술 블로그 — 프린터 오류 해결 가이드</h2>
+<p>현장에서 실제로 받는 증상을 원인·점검 순서·세팅값까지 정리해 <a href="blog/">엘비프린텍 기술 블로그</a>에 올리고 있습니다. 프린터 모델명과 증상으로 바로 찾아볼 수 있습니다.</p>
+<div class="cards">
+  <a class="card" href="blog/zebra-printhead-replacement.html">
+    <img src="blog/images/zebra-printhead-replacement-thumb.png" alt="지브라 프린터 헤드 교체 신호와 교체 3단계 안내 포스터" width="800" height="500" loading="lazy">
+    <div class="card-b"><span class="badge">수리·부품</span><b>지브라 프린터 헤드 교체 — 백선·결손이 생길 때 순서와 주의사항</b><span class="meta2">2026-12-14</span></div>
+  </a>
+  <a class="card" href="blog/bixolon-label-cutoff.html">
+    <img src="blog/images/bixolon-label-cutoff-thumb.png" alt="빅슬론 용지 끊김 5단계 점검 순서 안내 포스터" width="800" height="500" loading="lazy">
+    <div class="card-b"><span class="badge">오류 해결</span><b>빅슬론 바코드 용지가 중간에 끊길 때 — 센서·설정·케이블 5단계</b><span class="meta2">2026-12-14</span></div>
+  </a>
+  <a class="card" href="blog/bixolon-network-setup.html">
+    <img src="blog/images/bixolon-network-setup-thumb.png" alt="빅슬론 라벨프린터 유선 네트워크 설정 3단계 안내 포스터" width="800" height="500" loading="lazy">
+    <div class="card-b"><span class="badge">네트워크·설정</span><b>빅슬론 라벨프린터 유선 네트워크 연결 — IP 확인부터 포트 추가까지</b><span class="meta2">2026-12-14</span></div>
+  </a>
+</div>
+<p><a class="btn ghost" href="blog/">기술 블로그 전체 보기</a></p>
+
 <h2 id="proof">구매·증빙·보증 안내</h2>
 <div class="warn"><b>세금계산서는 발행하지 않습니다.</b> 엘비프린텍은 간이과세자로 세금계산서 발행이 불가능합니다. 대신 <b>현금영수증·카드매출전표 등 영수증 증빙</b>은 받을 수 있습니다. 회사 경비 처리에 필요한 증빙 형태를 미리 알려주세요.</div>
 <table>
@@ -195,6 +221,7 @@
 
 <h2>기술 자료 · 채널</h2>
 <ul>
+  <li><a href="blog/">기술 블로그</a> — 라벨프린터 오류 해결·세팅·네트워크·소모품 가이드를 현장 기준으로 정리한 자료 (헤드 교체, 용지 끊김, 랜 연결 등).</li>
   <li><a href="https://blog.naver.com/lbprint">네이버 블로그</a> — 제브라·TSC·엡손·빅솔론·시티즌 등 기종별 오류 해결·청소·설정 방법을 1만 3천여 건 정리해 두었습니다.</li>
   <li><a href="https://m.smartstore.naver.com/axdsf">네이버 스마트스토어</a> — 장비·소모품 판매(네이버페이).</li>
   <li><a href="https://kmong.com/gig/831894">크몽</a> — 엑셀 연동 라벨 발행 프로그램.</li>
@@ -219,7 +246,7 @@
 
 <footer>
   엘비프린텍 · 사업자등록번호 213-14-64174 · 서울특별시 중랑구 용마산로 411-3 · 010-5452-3031<br>
-  <a href="https://m.smartstore.naver.com/axdsf">스마트스토어</a> · <a href="https://blog.naver.com/lbprint">블로그</a> · <a href="https://kmong.com/gig/831894">크몽</a> · <a href="https://www.youtube.com/channel/UCy2mT44dPMmYGwuKX3hoANg">유튜브</a><br>
+  <a href="https://m.smartstore.naver.com/axdsf">스마트스토어</a> · <a href="blog/">기술 블로그</a> · <a href="https://blog.naver.com/lbprint">블로그</a> · <a href="https://kmong.com/gig/831894">크몽</a> · <a href="https://www.youtube.com/channel/UCy2mT44dPMmYGwuKX3hoANg">유튜브</a><br>
   이 페이지의 상품·가격은 2026-12-13 스마트스토어 표시 기준입니다. 가격·재고·할인은 변동될 수 있습니다.
 </footer>
 </main>
