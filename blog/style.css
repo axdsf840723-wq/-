@@ -82,7 +82,7 @@ figure.poster figcaption{font-size:12.5px;color:var(--sub);margin-top:8px}
 
 .toc{border:1px solid var(--line);border-radius:var(--radius);background:var(--soft);padding:16px 20px;margin:28px 0}
 .toc b{font-size:13px;letter-spacing:.02em;color:var(--sub)}
-.toc ol{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.85}
+.toc ol{margin:8px 0 0;padding-left:0;list-style:none;font-size:14px;line-height:1.85}
 .toc a{color:#2b303a}
 .toc a:hover{color:var(--brand)}
 
