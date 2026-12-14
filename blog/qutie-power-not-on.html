@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qutie 라벨프린터 전원이 안 켜지는 이유｜충전·케이블·적색 점멸 점검 순서 | 엘비프린텍 기술 블로그</title>
+<meta name="description" content="Qutie 같은 휴대용 라벨프린터 전원이 안 켜질 때 확인 순서. 버튼 3초 길게 누르기, 완전 방전 후 30분 충전, 5V 어댑터와 C타입 케이블 교체, 적색 점멸 패턴별 원인과 조치를 정리했습니다.">
+<meta name="keywords" content="엘비프린텍, Qutie, 큐티라벨프린터, 라벨프린터전원, 휴대용라벨프린터, 충전안됨, C타입충전, 5V어댑터, 배터리방전, 적색점멸">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://axdsf840723-wq.github.io/-/blog/qutie-power-not-on.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Qutie 라벨프린터 전원이 안 켜지는 이유｜충전·케이블·적색 점멸 점검 순서">
+<meta property="og:description" content="Qutie 같은 휴대용 라벨프린터 전원이 안 켜질 때 확인 순서. 버튼 3초 길게 누르기, 완전 방전 후 30분 충전, 5V 어댑터와 C타입 케이블 교체, 적색 점멸 패턴별 원인과 조치를 정리했습니다.">
+<meta property="og:url" content="https://axdsf840723-wq.github.io/-/blog/qutie-power-not-on.html">
+<meta property="og:image" content="https://axdsf840723-wq.github.io/-/blog/images/qutie-power-not-on.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="엘비프린텍 기술 블로그">
+<meta property="article:published_time" content="2026-12-14">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../">엘비프린텍 <small>LB PRINTEK · TECH BLOG</small></a>
+  <nav class="nav">
+    <a href="../">홈</a><a class="on" href="./">기술 블로그</a><a href="../#products">상품·가격</a><a href="../#repair">수리·AS</a><a href="../#faq">FAQ</a>
+  </nav>
+</div></header>
+<main class="wrap post">
+  <nav class="breadcrumb" aria-label="위치"><a href="../">홈</a><span>›</span><a href="./">기술 블로그</a><span>›</span>Qutie 라벨프린터 전원 점검</nav>
+  <div class="post-head">
+    <p class="meta"><span class="chip">전원·충전</span><span>2026년 12월 14일</span><span>·</span><span>읽는 시간 약 6분</span><span>·</span><span>엘비프린텍 기술지원팀</span></p>
+    <h1>Qutie 라벨프린터 전원이 안 켜지는 이유｜충전·케이블·적색 점멸 점검 순서</h1>
+    <p class="lead">휴대용 라벨프린터는 이상하게도 제일 급할 때 전원이 안 켜집니다. 라벨 붙이러 나가기 직전에 버튼을 눌렀는데 화면이 안 뜨는 상황이죠. 그런데 실제로 문의를 받아 보면 대부분은 고장이 아닙니다. 충전, 케이블, 안전장치 세 가지 중 하나입니다. Qutie 같은 휴대용 기기를 기준으로, 전원이 안 켜질 때 확인하는 순서를 문의가 많은 순서대로 정리했습니다.</p>
+  </div>
+
+  <figure class="poster">
+    <img src="images/qutie-power-not-on.png" alt="Qutie 전원이 안 켜질 때 점검 순서와 적색 점멸 원인을 정리한 엘비프린텍 안내 포스터" width="1440" height="972">
+    <figcaption>전원 점검 순서와 적색 점멸 패턴별 조치 요약 — 엘비프린텍 기술지원팀</figcaption>
+  </figure>
+
+<nav class="toc">
+    <b>이 글에서 다루는 것</b>
+    <ol>
+      <li><a href="#s1">1. 먼저 ‘길게’ 눌러 보세요</a></li>
+      <li><a href="#s2">2. 완전 방전은 ‘꽂으면 바로’ 안 됩니다</a></li>
+      <li><a href="#s3">3. 케이블과 어댑터 — 여기가 절반입니다</a></li>
+      <li><a href="#s4">4. 적색 표시등이 빠르게 점멸한다면</a></li>
+      <li><a href="#s5">5. 점검 순서 (이대로만 하세요)</a></li>
+      <li><a href="#s6">6. 이건 꼭 피하세요</a></li>
+      <li><a href="#s7">7. 정리</a></li>
+    </ol>
+  </nav>
+
+  <section id="s1">
+    <h2>1. 먼저 ‘길게’ 눌러 보세요</h2>
+<p>휴대용 라벨메이커는 가방 속에서 잘못 눌려 켜지는 걸 막으려고, 버튼을 짧게 눌러도 켜지지 않게 만들어집니다. 2~3초 길게 눌러야 켜지는 모델이 흔하고, 모델에 따라 5초까지 필요한 경우도 있습니다.</p>
+<ul class="check">
+  <li>버튼을 3초 이상 누르고 있기</li>
+  <li>켜지는 순간 손을 떼지 말고 화면이 뜰 때까지 유지</li>
+  <li>잠금 스위치(홀드)가 있는 모델은 잠금 해제 상태인지 확인</li>
+  <li>버튼이 뻑뻑하면 이물질이 낀 것일 수 있으니 마른 천으로 닦기</li>
+</ul>
+<p>짧게 눌러 보고 “안 켜진다”고 판단하는 것이 가장 흔한 실수입니다. 그리고 버튼을 누른 채로 몇 초를 세어 보세요. 손으로 세는 1초는 실제 0.5초쯤이라, 3초를 눌렀다고 생각해도 기기에는 1.5초로 들어갑니다.</p>
+  </section>
+  <section id="s2">
+    <h2>2. 완전 방전은 ‘꽂으면 바로’ 안 됩니다</h2>
+<p>몇 주 이상 쓰지 않은 기기는 배터리가 완전히 방전돼 보호 회로가 잠깁니다. 이때는 케이블을 꽂아도 전원이 바로 안 들어오고, 충전 표시도 늦게 나타납니다.</p>
+<ul class="check">
+  <li>30분 이상 충전한 뒤 다시 시도</li>
+  <li>충전 중 표시등이 들어오는지 확인</li>
+  <li>그래도 안 되면 2~3시간 충전 후 재시도</li>
+</ul>
+<p>보호 회로가 풀리면 그때부터는 정상 충전됩니다. 방전된 기기를 10분 충전하고 “배터리가 죽었다”고 결론 내리면 안 됩니다. 행사 전날처럼 급할 때는 이 30분을 기다리지 못해 기기를 바꾸는 경우가 많은데, 새 기기도 같은 상태면 똑같이 안 켜집니다.</p>
+  </section>
+  <section id="s3">
+    <h2>3. 케이블과 어댑터 — 여기가 절반입니다</h2>
+<p>문의의 절반은 충전기 조합 문제입니다. 라벨프린터는 5V 입력을 쓰는 제품이 많고, 고속충전기·보조배터리·차량 충전기 중에는 기기가 요구하는 전압·전류를 주지 못하거나 신호 핸드셰이크가 맞지 않아 충전이 시작되지 않는 경우가 있습니다.</p>
+<ul class="check">
+  <li>5V 출력 어댑터로 시도 (예: 5V/2A)</li>
+  <li>C타입 케이블을 다른 것으로 교체 — 충전 전용·데이터 전용 케이블이 섞여 있습니다</li>
+  <li>PC USB 포트에 직접 연결해 보기 (허브 제외)</li>
+  <li>케이블을 반대 방향으로 꽂아 보기 (C타입은 방향에 따라 인식이 갈리는 사례가 있습니다)</li>
+  <li>포트 접점 청소 — 이물질·산화로 접촉이 안 되는 경우도 있습니다</li>
+</ul>
+<p>특히 PD 고속충전기는 기기가 전압을 요청하지 못하면 아예 출력을 시작하지 않는 경우가 있어, “아무 충전기나 꽂았는데 안 된다”의 대표 원인이 됩니다. 새 충전기를 살 때는 5V 기본 출력이 표기된 제품을 고르세요.</p>
+  </section>
+  <section id="s4">
+    <h2>4. 적색 표시등이 빠르게 점멸한다면</h2>
+<p>빠른 적색 점멸은 ‘고장’이 아니라 ‘보호 중’이라는 신호인 경우가 많습니다. 표시등 색과 점멸 속도를 보면 원인이 거의 갈립니다.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>표시</th><th>흔한 원인</th><th>조치</th></tr></thead>
+  <tbody>
+    <tr><td>적색 빠른 점멸</td><td>헤드 과열</td><td>5~10분 식힌 뒤 재시도</td></tr>
+    <tr><td>적색 점멸 + 안 켜짐</td><td>용지 덮개 열림</td><td>덮개를 끝까지 닫고 잠금 확인</td></tr>
+    <tr><td>적색 느린 점멸</td><td>배터리 보호·저전압</td><td>충전 후 재시도</td></tr>
+    <tr><td>적색 점등 유지</td><td>충전 오류</td><td>케이블·어댑터 교체</td></tr>
+    <tr><td>완전 무반응</td><td>완전 방전</td><td>2시간 이상 충전</td></tr>
+  </tbody>
+</table></div>
+<p>헤드 과열은 연속으로 라벨을 많이 뽑았을 때 생깁니다. 이때는 억지로 다시 누르지 말고 식히는 게 맞습니다. 식힌 뒤 바로 또 몰아서 뽑으면 같은 일이 반복되니, 20~30장마다 잠깐 쉬어 주세요.</p>
+  </section>
+  <section id="s5">
+    <h2>5. 점검 순서 (이대로만 하세요)</h2>
+<ol class="steps">
+  <li>전원 버튼을 3초 이상 길게 누른다</li>
+  <li>30분 충전 후 다시 켜 본다</li>
+  <li>C타입 케이블을 다른 것으로 교체한다</li>
+  <li>5V 출력 어댑터로 바꿔 본다</li>
+  <li>용지 덮개 잠금이 끝까지 닫혔는지 확인한다</li>
+  <li>표시등 패턴(색·점멸 속도)을 확인한다</li>
+  <li>그래도 안 되면 배터리·충전 포트 점검을 의뢰한다</li>
+</ol>
+<p>이 순서로 대부분은 해결됩니다. 6단계까지 해도 안 되면 기기 쪽 문제(배터리 수명, 충전 포트 냉납, 전원 스위치 불량)일 가능성이 큽니다.</p>
+  </section>
+  <section id="s6">
+    <h2>6. 이건 꼭 피하세요</h2>
+<ul class="plain">
+  <li>물기 있는 손으로 충전 포트 만지기</li>
+  <li>9V·12V 어댑터를 억지로 꽂기 (포트 모양이 비슷해도 안 됩니다)</li>
+  <li>배터리가 부푼 채로 계속 충전하기 (즉시 사용 중지)</li>
+  <li>완전 방전 상태로 몇 달 방치하기</li>
+  <li>젖은 행주로 본체 닦기 (헤드·기판에 물이 들어갑니다)</li>
+  <li>충전 중 라벨을 계속 뽑기 (발열이 겹칩니다)</li>
+</ul>
+  </section>
+  <section id="s7">
+    <h2>7. 정리</h2>
+<p>전원이 안 켜질 때는 기기를 의심하기 전에 버튼 길게, 충전 시간, 케이블·어댑터 세 가지를 먼저 확인하세요. 라벨프린터는 5V 입력이 많은데 집에 있는 고속충전기와 보조배터리가 다 맞지는 않습니다. 여분의 5V 어댑터와 짧은 C타입 케이블 하나를 가방에 넣어 두면, 현장에서 전원 문제로 헤매는 일이 거의 사라집니다. 그래도 안 되면 모델명과 표시등의 색·점멸 횟수를 알려 주세요. 그 두 가지만으로 원인이 거의 갈립니다.</p>
+<div class="callout"><p><b>30초 판단:</b> <b>버튼 3초</b> → <b>30분 충전</b> → <b>케이블·5V 어댑터 교체</b> 순서로 확인하고, 그래도 무반응이면 표시등 패턴을 사진으로 남기세요. 표시등이 아예 들어오지 않으면 충전 포트·배터리 쪽, 들어오는데 켜지지 않으면 덮개 잠금·과열 보호 쪽을 먼저 봅니다.</p></div>
+  </section>
+
+  <ul class="tags"><li>#Qutie</li><li>#큐티라벨프린터</li><li>#라벨프린터전원</li><li>#휴대용라벨프린터</li><li>#충전안됨</li><li>#C타입충전</li><li>#5V어댑터</li><li>#배터리방전</li><li>#적색점멸</li><li>#엘비프린텍</li></ul>
+
+<section class="cta-card">
+  <h2>전원이 계속 안 켜진다면</h2>
+  <p>모델명과 표시등 색·점멸 횟수, 충전기에 적힌 출력(예: 5V/2A)을 보내 주시면 원인을 먼저 좁혀 드립니다. 배터리·충전 포트 점검과 교체 후에는 <b>수리 보증 1년</b>을 붙여 드립니다.</p>
+  <div class="btns">
+    <a class="btn primary" href="tel:01054523031">전화 상담 010-5452-3031</a>
+    <a class="btn ghost" href="https://open.kakao.com/o/s4fx6rJf">카카오톡 오픈채팅</a>
+    <a class="btn ghost" href="https://m.smartstore.naver.com/axdsf">스마트스토어 — 라벨지·리본</a>
+    <a class="btn ghost" href="https://kmong.com/gig/831894">크몽 — 라벨 발행 프로그램</a>
+  </div>
+  <span class="tel">수리 상품: 스마트스토어 ‘바코드 프린터·칼라 바코드 프린터 수리’ 50,000원부터 · 서울 중랑구 · 방문·택배 진행은 상담에서 안내</span>
+</section>
+
+  <section class="related">
+    <h2>함께 보면 좋은 글</h2>
+    <div class="grid">
+    <a class="post-card" href="xp-dt108b-bluetooth.html">
+      <div class="thumb"><img src="images/xp-dt108b-bluetooth-thumb.png" alt="XP-DT108B 블루투스가 잡히지 않는 이유와 대안 4가지를 정리한 엘비프린텍 안내 포스터" loading="lazy" width="800" height="540"></div>
+      <div class="body"><span class="chip">연결·설정</span><h2>XP-DT108B 블루투스 연결 안 될 때 — 기본형이 USB 전용인 이유</h2><p>휴대폰 목록에 아예 안 보인다면 설정이 아니라 사양입니다. 모델 확인법과 무선 대안 4가지.</p></div>
+    </a>
+    <a class="post-card" href="zebra-head-replacement.html">
+      <div class="thumb"><img src="images/zebra-head-replacement-thumb.png" alt="지브라 프린터 헤드 교체 신호 6가지와 교체 3단계를 정리한 엘비프린텍 안내 포스터" loading="lazy" width="800" height="540"></div>
+      <div class="body"><span class="chip">수리·부품</span><h2>지브라 프린터 헤드 교체 — 백선·결손이 생길 때 순서와 주의사항</h2><p>청소해도 사라지지 않는 세로 백선과 같은 자리 점 결손. 교체 신호 판별부터 8단계 교체 순서까지.</p></div>
+    </a>
+    <a class="post-card" href="thermal-paper-types.html">
+      <div class="thumb"><img src="images/thermal-paper-types-thumb.png" alt="일반감열지·탑코트·아트지·유포지 4종 비교와 용도별 선택법을 정리한 엘비프린텍 안내 포스터" loading="lazy" width="800" height="540"></div>
+      <div class="body"><span class="chip">소모품</span><h2>라벨 프린터 일반감열지 vs 탑코트 감열지 — 번짐·수명·용도별 선택법</h2><p>택배 라벨이 몇 달 만에 흐려지는 이유. 네 가지 소재를 수명·마찰·가격으로 비교합니다.</p></div>
+    </a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="inner">
+  <p><b>엘비프린텍</b> — 라벨프린터·바코드 프린터 판매, 수리(AS), 정품 잉크·라벨지·리본 소모품, 엑셀 연동 라벨 발행 프로그램</p>
+  <p>사업자등록번호 213-14-64174 · 서울특별시 중랑구 용마산로 411-3 (면목동) · 전화 <a href="tel:01054523031">010-5452-3031</a> · 카카오톡 <a href="https://open.kakao.com/o/s4fx6rJf">오픈채팅</a></p>
+  <p><a href="../">공식 안내·상품 가격</a> · <a href="./">기술 블로그</a> · <a href="../barcode-country.html">국가별 바코드 검색</a> · <a href="../barcode-search.html">바코드·QR 생성기</a> · <a href="https://m.smartstore.naver.com/axdsf">스마트스토어</a> · <a href="https://blog.naver.com/lbprint">네이버 블로그</a> · <a href="https://kmong.com/gig/831894">크몽</a></p>
+  <p class="biz">수리 보증 1년 · 간이과세자로 세금계산서 발행 불가(현금영수증·카드매출전표 등 영수증 증빙 가능) · 이 페이지의 모델·부품 표기는 제조사 매뉴얼을 기준으로 한 안내이며, 기종에 따라 다를 수 있습니다.</p>
+</div></footer>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://axdsf840723-wq.github.io/-/blog/qutie-power-not-on.html#article",
+   "headline": "Qutie 라벨프린터 전원이 안 켜지는 이유｜충전·케이블·적색 점멸 점검 순서",
+   "name": "Qutie 라벨프린터 전원이 안 켜지는 이유｜충전·케이블·적색 점멸 점검 순서",
+   "description": "Qutie 같은 휴대용 라벨프린터 전원이 안 켜질 때 확인 순서. 버튼 3초 길게 누르기, 완전 방전 후 30분 충전, 5V 어댑터와 C타입 케이블 교체, 적색 점멸 패턴별 원인과 조치를 정리했습니다.",
+   "image": [
+    "https://axdsf840723-wq.github.io/-/blog/images/qutie-power-not-on.png"
+   ],
+   "datePublished": "2026-12-14",
+   "dateModified": "2026-12-14",
+   "inLanguage": "ko",
+   "articleSection": "전원·충전",
+   "keywords": "Qutie, 큐티라벨프린터, 라벨프린터전원, 휴대용라벨프린터, 충전안됨, C타입충전, 5V어댑터, 배터리방전, 적색점멸, 엘비프린텍",
+   "author": {
+    "@type": "Organization",
+    "name": "엘비프린텍",
+    "url": "https://axdsf840723-wq.github.io/-/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "엘비프린텍",
+    "url": "https://axdsf840723-wq.github.io/-/",
+    "identifier": "213-14-64174"
+   },
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://axdsf840723-wq.github.io/-/blog/qutie-power-not-on.html"
+   },
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://axdsf840723-wq.github.io/-/blog/#blog"
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "라벨프린터"
+    },
+    {
+     "@type": "Thing",
+     "name": "전원·충전"
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://axdsf840723-wq.github.io/-/blog/qutie-power-not-on.html#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "엘비프린텍",
+     "item": "https://axdsf840723-wq.github.io/-/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "기술 블로그",
+     "item": "https://axdsf840723-wq.github.io/-/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Qutie 라벨프린터 전원이 안 켜지는 이유｜충전·케이블·적색 점멸 점검 순서",
+     "item": "https://axdsf840723-wq.github.io/-/blog/qutie-power-not-on.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</body>
+</html>

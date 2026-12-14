@@ -29,10 +29,16 @@
 
 ## 페이지
 - [회사 소개·상품 가격](https://axdsf840723-wq.github.io/-/): 판매 품목, 가격표, 수리 안내, 증빙·보증, FAQ
-- [기술 블로그](https://axdsf840723-wq.github.io/-/blog/): 라벨프린터·바코드 프린터 오류 해결, 청소·세팅, 네트워크, 소모품 관리 가이드 (기술·AS 자료)
+- [기술 블로그](https://axdsf840723-wq.github.io/-/blog/): 라벨프린터·바코드 프린터 오류 해결, 청소·세팅, 네트워크, 소모품 관리 가이드 9편 (기술·AS 자료)
   - [지브라 프린터 헤드 교체 방법](https://axdsf840723-wq.github.io/-/blog/zebra-head-replacement.html): 청소해도 안 없어지는 세로 백선·점 결손일 때 헤드 교체 판단 기준, 교체 전 준비물, 8단계 교체 순서, 교체 후 캘리브레이션·농도 세팅, 헤드 수명 관리 (Zebra ZT411·ZD421 기준, 2026-12-14)
   - [빅슬론 바코드 용지 끊김 해결](https://axdsf840723-wq.github.io/-/blog/bixolon-paper-jam.html): 몇 장마다 멈춤·라벨 중간 멈춤 등 증상별 원인 구분, 갭·블랙마크 센서, 드라이버 용지 설정, USB·스풀러, 커터·필러 점검 5단계 (BIXOLON SLP-TX400·XD5-40d 등, 2026-12-14)
+  - [Qutie 라벨프린터 전원이 안 켜질 때](https://axdsf840723-wq.github.io/-/blog/qutie-power-not-on.html): 버튼 3초 길게 누르기, 완전 방전 후 30분 충전, 5V 어댑터·C타입 케이블 교체, 적색 점멸 패턴별 원인과 조치, 휴대용 라벨프린터 전원 점검 7단계 (2026-12-14)
   - [빅슬론 라벨프린터 유선 네트워크 연결](https://axdsf840723-wq.github.io/-/blog/bixolon-network-setup.html): Self-Test로 IP 확인, 고정 IP 설정, 윈도우 TCP/IP 포트(RAW 9100) 추가, 연결 안 될 때 증상별 점검표 (2026-12-14)
+  - [프린터공유기로 라벨프린터 여러 대 쓰기](https://axdsf840723-wq.github.io/-/blog/label-printer-sharing.html): USB만 있는 프린터를 여러 PC에서 쓰는 프린터공유기(프린트서버)·윈도우 공유·유선 LAN 내장 비교, 프린트서버 세팅 순서(고정 IP·RAW 9100), 호환성·양방향 통신 주의점, 매장·물류창고 세팅 예시 (2026-12-14)
+  - [XP-DT108B 블루투스 연결 안 될 때](https://axdsf840723-wq.github.io/-/blog/xp-dt108b-bluetooth.html): 기본형이 USB 전용이라 블루투스가 잡히지 않는 이유, 모델명·포트로 옵션형 확인하는 법, 무선 대안 4가지(PC USB·윈도우 공유·프린트서버·BT 기종), 구매 전 체크리스트 (2026-12-14)
+  - [라벨 프린터 일반감열지 vs 탑코트 감열지](https://axdsf840723-wq.github.io/-/blog/thermal-paper-types.html): 감열·열전사 방식 차이, 일반감열지·탑코트 감열지·아트지·유포지(PET) 비교표, 수명을 깎는 다섯 요인(열·빛·알코올·가소제·마찰), 용도별 선택법, 주문 전 체크리스트 (2026-12-14)
+  - [바코드 23 국가코드?](https://axdsf840723-wq.github.io/-/blog/barcode-23-country-code.html): 20~29는 국가 코드가 아니라 GS1 제한 유통(매장 내부용) 대역이라는 설명, 880·690·471·45 같은 국가 접두어와의 차이, 판매용·매장 내부용·납품용 라벨의 번호 선택과 인쇄 기준 (2026-12-14)
+  - [세탁기 사용 금지 표시](https://axdsf840723-wq.github.io/-/blog/care-label-no-wash.html): 대야+X(물세탁 금지)를 비롯한 X 기호 5종 구분법, 물세탁·드라이클리닝 모두 금지인 옷의 관리, 케어라벨 원단·리본·크기·시험 세탁 기준 (2026-12-14)
 - [국가별 바코드 검색](https://axdsf840723-wq.github.io/-/barcode-country.html): GS1 접두번호로 등록 국가 확인 (원산지 판정 아님)
 - [바코드·QR 생성기](https://axdsf840723-wq.github.io/-/barcode-search.html): 상품 바코드·QR 생성
 - [의류 케어라벨 세탁기호 자료실](https://axdsf840723-wq.github.io/-/%EC%9D%98%EB%A5%98%20%EC%BC%80%EC%96%B4%EB%9D%BC%EB%B2%A8%20%EC%84%B8%ED%83%81%EA%B8%B0%ED%98%B8%20%EC%B4%9D%EC%A0%95%EB%A6%AC.html): 세탁기호 검색·다운로드

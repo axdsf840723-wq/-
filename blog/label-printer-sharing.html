@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>프린터공유기로 라벨프린터 여러 대 쓰기｜매장·물류창고 세팅법 | 엘비프린텍 기술 블로그</title>
+<meta name="description" content="USB만 있는 라벨프린터를 PC 여러 대에서 함께 쓰는 세 가지 방법. 프린터공유기(프린트서버) 세팅 순서와 호환성 주의점, 윈도우 PC 공유의 한계, 유선 LAN 내장 기종을 매장·물류창고 상황별로 비교했습니다.">
+<meta name="keywords" content="엘비프린텍, 프린터공유기, 프린트서버, 라벨프린터공유, 공유프린터, 네트워크프린터, USB프린터, 유선LAN프린터, TCPIP포트, 물류창고">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://axdsf840723-wq.github.io/-/blog/label-printer-sharing.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="프린터공유기로 라벨프린터 여러 대 쓰기｜매장·물류창고 세팅법">
+<meta property="og:description" content="USB만 있는 라벨프린터를 PC 여러 대에서 함께 쓰는 세 가지 방법. 프린터공유기 세팅 순서와 호환성 주의점, 윈도우 공유의 한계, 유선 LAN 내장 기종을 비교했습니다.">
+<meta property="og:url" content="https://axdsf840723-wq.github.io/-/blog/label-printer-sharing.html">
+<meta property="og:image" content="https://axdsf840723-wq.github.io/-/blog/images/label-printer-sharing.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="엘비프린텍 기술 블로그">
+<meta property="article:published_time" content="2026-12-14">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="../">엘비프린텍 <small>LB PRINTEK · TECH BLOG</small></a>
+  <nav class="nav">
+    <a href="../">홈</a><a class="on" href="./">기술 블로그</a><a href="../#products">상품·가격</a><a href="../#repair">수리·AS</a><a href="../#faq">FAQ</a>
+  </nav>
+</div></header>
+<main class="wrap post">
+  <nav class="breadcrumb" aria-label="위치"><a href="../">홈</a><span>›</span><a href="./">기술 블로그</a><span>›</span>프린터공유기 세팅</nav>
+  <div class="post-head">
+    <p class="meta"><span class="chip">네트워크·설정</span><span>2026년 12월 14일</span><span>·</span><span>읽는 시간 약 8분</span><span>·</span><span>엘비프린텍 기술지원팀</span></p>
+    <h1>프린터공유기로 라벨프린터 여러 대 쓰기｜매장·물류창고 세팅법</h1>
+    <p class="lead">USB 단자만 있는 라벨프린터를 매장 PC 두 대, 창고 PC 다섯 대에서 같이 쓰려다 막히는 경우가 정말 많습니다. 결론부터 말하면 방법은 세 가지이고, ‘어느 게 제일 좋다’가 아니라 ‘하루에 몇 장, PC가 언제 꺼지는지’로 정해집니다. 프린터공유기(프린트서버)를 중심으로 세 방식을 비교하고, 매장과 물류창고 세팅법을 순서대로 정리했습니다.</p>
+  </div>
+
+  <figure class="poster">
+    <img src="images/label-printer-sharing.png" alt="프린터공유기로 USB 라벨프린터를 네트워크 프린터로 바꾸는 3단계를 정리한 엘비프린텍 안내 포스터" width="1440" height="972">
+    <figcaption>현장별 정답과 프린트서버 세팅 3단계 — 엘비프린텍 기술지원팀</figcaption>
+  </figure>
+
+<nav class="toc">
+    <b>이 글에서 다루는 것</b>
+    <ol>
+      <li><a href="#s1">1. 먼저 세 가지만 확인하세요</a></li>
+      <li><a href="#s2">2. 세 가지 방식 비교</a></li>
+      <li><a href="#s3">3. 프린터공유기 — USB를 네트워크 프린터로</a></li>
+      <li><a href="#s4">4. 윈도우 PC 공유 — 2대면 충분</a></li>
+      <li><a href="#s5">5. 유선 LAN 내장 프린터 — 창고는 이쪽</a></li>
+      <li><a href="#s6">6. 매장 세팅 예시</a></li>
+      <li><a href="#s7">7. 물류창고 세팅 예시</a></li>
+      <li><a href="#s8">8. 자주 막히는 곳</a></li>
+      <li><a href="#s9">9. 구매 전 체크리스트</a></li>
+      <li><a href="#s10">10. 정리</a></li>
+    </ol>
+  </nav>
+
+  <section id="s1">
+    <h2>1. 먼저 세 가지만 확인하세요</h2>
+<ol class="steps">
+  <li>하루에 라벨을 몇 장 뽑는가 (10장 미만 / 100장 이상 / 수백 장)</li>
+  <li>출력하는 PC가 몇 대이고, 근무 시간에 꺼지는가 (퇴근 때 끔 / 24시간 켜 둠)</li>
+  <li>라벨프린터에 랜 포트가 있는가 (USB만 / 랜 있음)</li>
+</ol>
+<p>이 세 답만 나오면 방식은 거의 정해집니다.</p>
+  </section>
+  <section id="s2">
+    <h2>2. 세 가지 방식 비교</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>항목</th><th>프린터공유기(프린트서버)</th><th>윈도우 PC 공유</th><th>유선 LAN 내장</th></tr></thead>
+  <tbody>
+    <tr><td>추가 비용</td><td>공유기 값</td><td>없음</td><td>기종 가격에 포함</td></tr>
+    <tr><td>기준 PC</td><td>필요 없음</td><td>항상 켜져 있어야 함</td><td>필요 없음</td></tr>
+    <tr><td>설치 난이도</td><td>중간</td><td>쉬움</td><td>중간</td></tr>
+    <tr><td>안정성</td><td>좋음</td><td>보통</td><td>가장 좋음</td></tr>
+    <tr><td>상태 표시</td><td>기종에 따라 제한</td><td>좋음</td><td>좋음</td></tr>
+    <tr><td>맞는 곳</td><td>USB만 있는 기존 장비</td><td>PC 2대·가끔 출력</td><td>종일 다수 출력</td></tr>
+  </tbody>
+</table></div>
+  </section>
+  <section id="s3">
+    <h2>3. 프린터공유기(프린트서버) — USB 라벨프린터를 네트워크 프린터로</h2>
+<p>프린터공유기는 USB 포트와 랜 포트가 달린 작은 박스입니다. 프린터의 USB를 여기에 꽂고 랜선을 공유기에 물리면, 프린터가 자기 IP를 가진 네트워크 프린터가 됩니다. 출력 데이터가 특정 PC를 거치지 않으니 그 PC를 꺼도, 재부팅해도, 프로그램이 멈춰도 다른 PC는 계속 찍을 수 있습니다.</p>
+<p>세팅 순서는 이렇습니다.</p>
+<ol class="steps">
+  <li>공유기 설정에서 프린터공유기에 고정 IP를 잡아 줍니다 (예: 192.168.0.240)</li>
+  <li>각 PC에 프린터 드라이버를 설치합니다</li>
+  <li>프린터 속성 &gt; 포트 &gt; 포트 추가 &gt; ‘표준 TCP/IP 포트’에서 ①의 IP를 입력</li>
+  <li>프로토콜은 RAW, 포트 번호는 9100 (기종에 따라 LPR 515를 쓰기도 합니다)</li>
+  <li>시험 출력 1장으로 위치와 농도 확인</li>
+</ol>
+<p>주의할 점도 분명합니다.</p>
+<ul class="plain">
+  <li><b>호환성</b> — 라벨프린터는 ZPL·EPL·SBPL·TSPL·CPCL 같은 자체 명령을 씁니다. 프린트서버 지원 목록에 내 프린터 계열이 있는지 구매 전에 확인하세요. 윈도우가 그림을 그려 보내는 방식(호스트 기반·GDI) 프린터는 프린트서버에서 동작하지 않는 경우가 많습니다</li>
+  <li><b>양방향 통신</b> — 용지 없음, 헤드 온도, 커버 열림 같은 상태가 프로그램에 안 보일 수 있습니다. 이 기능이 꼭 필요하면 랜 내장 기종을 고르세요</li>
+  <li><b>USB 케이블</b> — 3m를 넘기지 마세요. 길어지면 인쇄가 중간에 끊깁니다</li>
+  <li><b>전원</b> — 프린트서버는 작은 어댑터로 돌아갑니다. 콘센트를 프린터와 같이 쓰면 관리가 편합니다</li>
+</ul>
+  </section>
+  <section id="s4">
+    <h2>4. 윈도우 PC 공유 — 작은 매장에서 2대면 충분</h2>
+<p>프린터를 USB로 물린 PC에서 공유를 켜고, 다른 PC가 기준 PC의 공유 이름으로 접속하는 방법입니다. 돈이 안 드는 게 가장 큰 장점이고 설정도 몇 분이면 끝납니다.</p>
+<ul class="plain">
+  <li>프린터 속성 &gt; 공유 탭 &gt; ‘이 프린터 공유’ 체크</li>
+  <li>다른 PC에서 실행 창에 <code>\\기준PC이름</code>을 입력하고 프린터를 더블클릭</li>
+  <li>윈도우 업데이트 이후에는 공유 프린터 드라이버 설치에 관리자 권한이 필요합니다. 직원 계정으로 쓰는 PC는 관리자로 한 번 연결해 두세요</li>
+</ul>
+<p>한계도 분명합니다.</p>
+<ul class="plain">
+  <li>기준 PC가 꺼지거나 절전에 들어가면 출력이 멈춥니다</li>
+  <li>라벨 프로그램이 USB 포트를 직접 잡는 모델은 공유 프린터로 아예 인식되지 않습니다</li>
+  <li>여러 PC가 동시에 보내면 기준 PC에서 대기열이 막힙니다</li>
+</ul>
+<p>그래서 ‘카운터 PC는 하루 종일 켜 두고 하루 10~30장’ 정도인 매장에 맞습니다.</p>
+  </section>
+  <section id="s5">
+    <h2>5. 유선 LAN 내장 프린터 — 창고는 이쪽이 답</h2>
+<p>프린터에 랜 포트가 있으면 프린트서버도, 기준 PC도 필요 없습니다. 랜선만 꽂고 PC마다 표준 TCP/IP 포트로 추가하면 끝입니다. 속도가 가장 안정적이고 상태 표시도 그대로 살아납니다.</p>
+<ul class="plain">
+  <li>여러 대를 쓸 때는 프린터마다 고정 IP를 규칙대로 (예: 출고 201, 입고 202, 반품 203)</li>
+  <li>PC마다 라벨 크기·농도·속도 설정을 똑같이 맞춰야 위치가 어긋나지 않습니다</li>
+  <li>드라이버 버전도 통일하세요. 버전이 다르면 같은 라벨도 1~2mm 밀립니다</li>
+</ul>
+<p>유선 랜 연결 절차는 <a href="bixolon-network-setup.html">빅슬론 라벨프린터 유선 네트워크 연결</a>에서 Self-Test IP 확인부터 포트 추가까지 순서대로 다루고 있습니다.</p>
+  </section>
+  <section id="s6">
+    <h2>6. 매장 세팅 예시 (PC 2대, 하루 20장)</h2>
+<p>카운터 PC에 프린터를 USB로 물리고 윈도우 공유를 켭니다. 사장님 PC에서는 <code>\\카운터PC\가격표라벨</code>로 연결해 두면 됩니다. 카운터 PC를 매일 끈다면 여기에 프린터공유기를 하나 더하는 편이 낫습니다. 다음 날 아침 기준 PC가 켜지기를 기다리지 않아도 되니까요. 가격표·진열 라벨은 간헐적이라 이 정도면 충분합니다.</p>
+  </section>
+  <section id="s7">
+    <h2>7. 물류창고 세팅 예시 (PC 5대, 하루 400장, 교대 근무)</h2>
+<p>출고 구역과 입고 구역에 라벨프린터를 한 대씩 두고, 각각 랜으로 스위치 허브에 물립니다. 프린터는 고정 IP, PC에서는 프린터 이름을 ‘출고-1’, ‘입고-2’처럼 통일합니다. 작업자 PC가 여러 대라면 드라이버와 포트 설정을 한 번에 배포하거나 같은 이미지로 PC를 세팅하세요. 교대 근무로 PC가 계속 꺼졌다 켜지는 현장이라면 윈도우 공유는 쓰지 마세요.</p>
+  </section>
+  <section id="s8">
+    <h2>8. 자주 막히는 곳</h2>
+<ol class="steps">
+  <li>어느 날 갑자기 모두 안 됨 → 프린터나 프린트서버 IP가 바뀐 경우가 가장 많습니다. 고정 IP로 바꾸세요</li>
+  <li>한 PC만 안 됨 → 그 PC의 포트(IP)와 드라이버 버전 확인</li>
+  <li>공유기가 두 대 → 출력 PC가 어느 공유기에 물려 있는지 확인. 다른 공유기에 있으면 9100 포트가 막힙니다</li>
+  <li>라벨 위치가 PC마다 다름 → 라벨 크기·용지 종류·농도·속도 네 가지를 비교</li>
+  <li>인쇄는 되는데 상태가 안 보임 → 프린트서버의 양방향 통신 한계입니다. 랜 내장 기종이면 해결됩니다</li>
+</ol>
+  </section>
+  <section id="s9">
+    <h2>9. 구매 전 체크리스트</h2>
+<ul class="check">
+  <li>프린터 모델명과 프린트서버 지원 목록 대조</li>
+  <li>프린터 명령(ZPL·TSPL 등) 지원 여부</li>
+  <li>랜 포트 수와 100M/1G 지원</li>
+  <li>고정 IP 설정 가능 여부</li>
+  <li>전원 어댑터 포함 여부</li>
+  <li>반품·교환 조건</li>
+  <li>창고라면 케이블 길이(100m 제한)와 배선 경로</li>
+</ul>
+  </section>
+  <section id="s10">
+    <h2>10. 정리</h2>
+<p>매장처럼 PC가 적고 출력이 뜸하면 윈도우 공유, 기준 PC를 끄는 현장이면 프린터공유기, PC가 많고 종일 찍으면 랜 내장 프린터. 이 한 줄이면 대부분 정리됩니다. 프린터공유기는 USB만 있는 기존 장비를 살리는 가장 현실적인 방법이지만, 호환성과 상태 표시라는 두 가지 대가가 있다는 점만 기억하세요. 애매하면 프린터 모델명, PC 대수, 하루 출력량을 알려 주시면 어떤 조합이 맞는지 바로 짚어 드립니다.</p>
+<div class="callout"><p><b>한 줄 판단:</b> <b>기준 PC를 끄는가</b> → 프린터공유기, <b>PC가 2대이고 출력이 뜸한가</b> → 윈도우 공유, <b>하루 수백 장·PC 여러 대</b> → 랜 내장 프린터. 프린터공유기를 살 때는 지원 명령(ZPL·TSPL 등) 목록을 먼저 확인하세요.</p></div>
+  </section>
+
+  <ul class="tags"><li>#프린터공유기</li><li>#프린트서버</li><li>#라벨프린터공유</li><li>#공유프린터</li><li>#네트워크프린터</li><li>#TCPIP포트</li><li>#고정IP</li><li>#물류창고</li><li>#매장프린터</li><li>#엘비프린텍</li></ul>
+
+<section class="cta-card">
+  <h2>현장에 맞는 공유 방식을 정해 드립니다</h2>
+  <p>프린터 모델명, PC 대수, 하루 출력량, 기준 PC를 끄는지 여부를 알려 주시면 윈도우 공유·프린터공유기·랜 내장 중 맞는 조합과 세팅 순서를 짚어 드립니다. 원격·방문 세팅도 상담으로 진행합니다.</p>
+  <div class="btns">
+    <a class="btn primary" href="tel:01054523031">전화 상담 010-5452-3031</a>
+    <a class="btn ghost" href="https://open.kakao.com/o/s4fx6rJf">카카오톡 오픈채팅</a>
+    <a class="btn ghost" href="https://m.smartstore.naver.com/axdsf">스마트스토어 — 장비·라벨지·리본</a>
+    <a class="btn ghost" href="https://kmong.com/gig/831894">크몽 — 라벨 발행 프로그램</a>
+  </div>
+  <span class="tel">수리 상품: 스마트스토어 ‘바코드 프린터·칼라 바코드 프린터 수리’ 50,000원부터 · 서울 중랑구 · 방문·택배 진행은 상담에서 안내</span>
+</section>
+
+  <section class="related">
+    <h2>함께 보면 좋은 글</h2>
+    <div class="grid">
+    <a class="post-card" href="bixolon-network-setup.html">
+      <div class="thumb"><img src="images/bixolon-network-setup-thumb.png" alt="빅슬론 라벨프린터 유선 네트워크 설정 3단계를 정리한 엘비프린텍 안내 포스터" loading="lazy" width="800" height="540"></div>
+      <div class="body"><span class="chip">네트워크·설정</span><h2>빅슬론 라벨프린터 유선 네트워크 연결 — IP 확인부터 포트 추가까지</h2><p>랜 포트가 있는 빅슬론 기종을 여러 PC에서 쓰는 방법.</p></div>
+    </a>
+    <a class="post-card" href="xp-dt108b-bluetooth.html">
+      <div class="thumb"><img src="images/xp-dt108b-bluetooth-thumb.png" alt="XP-DT108B 블루투스가 잡히지 않는 이유와 대안 4가지를 정리한 엘비프린텍 안내 포스터" loading="lazy" width="800" height="540"></div>
+      <div class="body"><span class="chip">연결·설정</span><h2>XP-DT108B 블루투스 연결 안 될 때 — 기본형이 USB 전용인 이유</h2><p>USB만 있는 기기를 무선처럼 쓰는 대안 4가지 비교.</p></div>
+    </a>
+    <a class="post-card" href="bixolon-paper-jam.html">
+      <div class="thumb"><img src="images/bixolon-paper-jam-thumb.png" alt="빅슬론 라벨프린터 용지 끊김 증상별 원인과 5단계 점검 순서를 정리한 엘비프린텍 안내 포스터" loading="lazy" width="800" height="540"></div>
+      <div class="body"><span class="chip">오류 해결</span><h2>빅슬론 바코드 용지가 중간에 끊길 때 — 센서·설정·케이블 5단계</h2><p>공유로 바꾼 뒤 인쇄가 중간에 끊긴다면 이 순서로 확인하세요.</p></div>
+    </a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="inner">
+  <p><b>엘비프린텍</b> — 라벨프린터·바코드 프린터 판매, 수리(AS), 정품 잉크·라벨지·리본 소모품, 엑셀 연동 라벨 발행 프로그램</p>
+  <p>사업자등록번호 213-14-64174 · 서울특별시 중랑구 용마산로 411-3 (면목동) · 전화 <a href="tel:01054523031">010-5452-3031</a> · 카카오톡 <a href="https://open.kakao.com/o/s4fx6rJf">오픈채팅</a></p>
+  <p><a href="../">공식 안내·상품 가격</a> · <a href="./">기술 블로그</a> · <a href="../barcode-country.html">국가별 바코드 검색</a> · <a href="../barcode-search.html">바코드·QR 생성기</a> · <a href="https://m.smartstore.naver.com/axdsf">스마트스토어</a> · <a href="https://blog.naver.com/lbprint">네이버 블로그</a> · <a href="https://kmong.com/gig/831894">크몽</a></p>
+  <p class="biz">수리 보증 1년 · 간이과세자로 세금계산서 발행 불가(현금영수증·카드매출전표 등 영수증 증빙 가능) · 이 페이지의 모델·부품 표기는 제조사 매뉴얼을 기준으로 한 안내이며, 기종에 따라 다를 수 있습니다.</p>
+</div></footer>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://axdsf840723-wq.github.io/-/blog/label-printer-sharing.html#article",
+   "headline": "프린터공유기로 라벨프린터 여러 대 쓰기｜매장·물류창고 세팅법",
+   "name": "프린터공유기로 라벨프린터 여러 대 쓰기｜매장·물류창고 세팅법",
+   "description": "USB만 있는 라벨프린터를 PC 여러 대에서 함께 쓰는 세 가지 방법. 프린터공유기(프린트서버) 세팅 순서와 호환성 주의점, 윈도우 PC 공유의 한계, 유선 LAN 내장 기종을 매장·물류창고 상황별로 비교했습니다.",
+   "image": [
+    "https://axdsf840723-wq.github.io/-/blog/images/label-printer-sharing.png"
+   ],
+   "datePublished": "2026-12-14",
+   "dateModified": "2026-12-14",
+   "inLanguage": "ko",
+   "articleSection": "네트워크·설정",
+   "keywords": "프린터공유기, 프린트서버, 라벨프린터공유, 공유프린터, 네트워크프린터, TCPIP포트, 고정IP, 물류창고, 매장프린터, 엘비프린텍",
+   "author": {
+    "@type": "Organization",
+    "name": "엘비프린텍",
+    "url": "https://axdsf840723-wq.github.io/-/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "엘비프린텍",
+    "url": "https://axdsf840723-wq.github.io/-/",
+    "identifier": "213-14-64174"
+   },
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://axdsf840723-wq.github.io/-/blog/label-printer-sharing.html"
+   },
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://axdsf840723-wq.github.io/-/blog/#blog"
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "라벨프린터"
+    },
+    {
+     "@type": "Thing",
+     "name": "네트워크 공유"
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://axdsf840723-wq.github.io/-/blog/label-printer-sharing.html#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "엘비프린텍",
+     "item": "https://axdsf840723-wq.github.io/-/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "기술 블로그",
+     "item": "https://axdsf840723-wq.github.io/-/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "프린터공유기로 라벨프린터 여러 대 쓰기｜매장·물류창고 세팅법",
+     "item": "https://axdsf840723-wq.github.io/-/blog/label-printer-sharing.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</body>
+</html>
